@@ -1,0 +1,62 @@
+spring:
+  application:
+    name: sprint4-soa-api
+
+  datasource:
+    url: jdbc:h2:file:./data/sprint4;AUTO_SERVER=TRUE;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.H2Dialect
+    open-in-view: false
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      settings:
+        web-allow-others: false
+
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
+
+app:
+  jwt:
+    # secret base64 de 256 bits (substituir em produção via env APP_JWT_SECRET)
+    secret: ${APP_JWT_SECRET:Y29kYWtvLXNwcmludDQtand0LXNlY3JldC1jaGFuZ2UtbWUtMzItYnl0ZXMtZm9yLWhzMjU2LXNpZ25pbmctcGxlYXNl}
+    expiration-ms: ${APP_JWT_EXPIRATION_MS:3600000}
+    issuer: sprint4-soa-api
+
+  admin-seed:
+    enabled: ${APP_ADMIN_SEED_ENABLED:true}
+    email: admin@sprint4.local
+    password: Admin@123
+    name: Administrador
+
+logging:
+  level:
+    org.springframework.security: INFO
+    org.hibernate.SQL: INFO

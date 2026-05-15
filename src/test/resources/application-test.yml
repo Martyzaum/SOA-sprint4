@@ -1,0 +1,37 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;MODE=LEGACY;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+    open-in-view: false
+
+  flyway:
+    enabled: false
+
+  h2:
+    console:
+      enabled: false
+
+app:
+  jwt:
+    secret: dGVzdC1zZWNyZXQtbm90LWZvci1wcm9kdWN0aW9uLWp1c3QtZm9yLWp1bml0LXRlc3RzLXBhZGRpbmctMTIzNDU2Nzg=
+    expiration-ms: 3600000
+    issuer: sprint4-soa-api-test
+  admin-seed:
+    enabled: false
+    email: admin@test.local
+    password: Admin@123
+    name: Admin Test
+
+logging:
+  level:
+    org.springframework.security: WARN
+    org.hibernate.SQL: WARN
